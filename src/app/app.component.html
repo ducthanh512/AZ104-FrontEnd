@@ -1,0 +1,56 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Add Task</h2>
+    </div>
+    <div class="card-body">
+      <input
+        type="text"
+        [(ngModel)]="newTaskTitle"
+        placeholder="Task title"
+      />
+      <button (click)="addTask()">Add</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Tasks</h2>
+    </div>
+    <div class="card-body">
+      <div *ngIf="loading">Loading tasks...</div>
+      <div *ngIf="error" class="error">{{ error }}</div>
+      <ul class="task-list">
+        <li *ngFor="let task of tasks" [class.completed]="task.completed">
+          <input
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggleCompleted(task)"
+          />
+
+          <span *ngIf="editingTask?.id !== task.id" (dblclick)="startEdit(task)">
+            {{ task.title }}
+          </span>
+
+          <input
+            *ngIf="editingTask?.id === task.id"
+            type="text"
+            [(ngModel)]="editingTitle"
+          />
+
+          <button *ngIf="editingTask?.id === task.id" (click)="saveEdit(task)">
+            Save
+          </button>
+          <button *ngIf="editingTask?.id === task.id" (click)="cancelEdit()">
+            Cancel
+          </button>
+
+          <button class="delete" (click)="deleteTask(task)">Delete</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
